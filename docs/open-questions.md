@@ -1,16 +1,12 @@
-# Decisions still open in v0.1
+# Questions for reviewers
 
-These are review questions. The [draft](../licenses/AICL-0.1-draft.txt) gives a provisional answer where possible.
+Read the [draft](../licenses/AICL-0.1-draft.txt) alongside the [test cases](scenarios.md).
 
-| Section | Current treatment | What would change the decision? |
-| --- | --- | --- |
-| 1, 6 | Independent legal rights survive. | In which jurisdictions would a rights reservation matter? When would a separately accepted agreement be needed? |
-| 3, 4 | Protected portions retain their terms. Supplying a model triggers the trainer's duty. | What happens when an independent recipient hosts weights without receiving any protected source material? |
-| 4 | Internal commercial production counts. | Where does an employee-only pilot become production? What public notice can a company supply without exposing customers? |
-| 5 | An adapter requires an accessible base. | Should a gated or API-only base ever qualify? What if the base later disappears? |
-| 5 | Continued pretraining includes the earlier corpus under route B. | Should a party that inherits a checkpoint owe only its new corpus? How would we prevent artificial stage splitting? |
-| 5 | Each applicable stage needs a release. | How should we classify one run mixing language modeling, preference optimization and teacher targets? |
-| 5, 6 | A manifest cannot replace unavailable data. | Would a verifiable reconstruction process give outsiders equivalent access? How would we test it without exposing private records? |
-| 5, 7 | Publication within 30 days, availability throughout deployment and for at least 12 months, first-breach cure after notice. | Are these periods workable for short demos, withdrawn models and large archives? |
-
-A separate editorial decision concerns permission to copy, translate and adapt the license text itself. Resolve that before recommending adoption.
+1. **Downstream rights (§§1, 5).** If a jurisdiction recognizes no exclusive rights in weights, what independent basis, if any, would support the condition? Would an expressly accepted agreement be practical?
+2. **Stage boundaries (§4).** When one continuous run alternates imitation, language modeling and RL, which checkpoints should be required? What evidence can an outsider verify?
+3. **Shared control (§4).** How should the rule treat an affiliate that trains for several customers before any deployment contract exists?
+4. **Restricted bases (§5).** What happens when a previously downloadable base disappears, or a recipient faces a geographic restriction?
+5. **Retention (§§5–6).** Can a small lab sustain twelve months of hosting for a one-day demo? Should a neutral archive satisfy the obligation?
+6. **Privacy (§6).** How should an innocent recipient handle a takedown request when the data have already been mirrored?
+7. **Compatibility (§3).** Which combinations require an explicit exception? No blanket compatibility with GPL or CC BY-SA is assumed. Check each version and whether the combination is an adaptation or a collection. Obtain separate permissions if requirements conflict. The draft offers no automatic upgrade.
+8. **Unequal value (§5).** Can a release technically satisfy route B while being too expensive for an independent team to use? What minimum usability test would help?

@@ -1,6 +1,11 @@
 AI Copyleft License (AICL)
 v0.1 Public Draft
 
+Editorial notice outside the proposed terms
+Text by Andy Yan and contributors, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/Andy7yan/ai-copyleft-license
+
 Discussion text for review. The provisions below describe a proposed
 license. Publication of this draft alone places no work under AICL.
 The proposal has not been validated for production use.
@@ -12,10 +17,10 @@ as offered under this exact version. "You" means the person or entity
 relying on this grant. A protected part of the Work is covered regardless
 of its proportion in a training corpus, subject to applicable law.
 
-This license leaves independent permissions, exceptions and limitations
-intact, including applicable fair use and text and data mining exceptions.
-It confers no control over unprotected facts, ideas or methods. Mere access
-does not establish acceptance of a separate contract.
+This grant does not limit independent permissions or statutory exceptions
+that apply after accounting for any effective reservation under section 6.
+Unprotected facts, ideas and methods remain free of these conditions.
+Access alone does not establish acceptance of a separate agreement.
 
 2. Permission
 
@@ -27,82 +32,102 @@ rights are granted. You may seek separate terms from Licensor.
 
 3. Redistribution and downstream licensing
 
-When sharing the Work, including protected portions in modified copies,
-preserve copyright and license notices, include this text, identify changes
-and keep those portions available under this same version. Do not impose
-terms that restrict recipients' exercise of these permissions over those
-portions. Recipients receive this offer directly from Licensor. Identify
-independent additions and their terms separately. Merely packaging an
-independent work alongside the Work does not bring it under AICL.
+When distributing the Work or an adaptation, preserve notices, identify
+changes, include these terms and offer the Work and adaptations as a whole
+under this exact draft text without additional restrictions. No automatic
+upgrade applies. Provide recipients of executable software with its
+preferred editable source and build scripts at no extra charge alongside
+the executable. Independent works merely bundled with it remain separate.
+Recipients receive a direct offer from each contributing licensor.
+
+For model parameters and datasets, section 5 governs release of trained
+versions and training inputs. Training alone does not require both routes.
+Pass on unchanged AICL artifacts with their notices and these terms.
+Retain third-party notices and satisfy section 3 for software and protected
+material actually redistributed within a release.
 
 4. Training and deployment
 
-Training means using protected material from the Work as training examples,
-targets or feedback to fit model parameters, directly or through synthetic
-examples or teacher outputs deliberately produced from that material for
-this purpose. Running software as infrastructure, inference, retrieval and
-evaluation alone do not qualify. Using evaluation traces later to fit
-parameters can qualify.
+Training means fitting parameters using protected parts of the Work as
+examples, targets or feedback, including examples deliberately generated
+from it for this purpose. It also includes updating a model supplied under
+section 5A, even with unrelated data, and deliberate distillation from such a model.
+Executing a library, simulator or
+reward function alone is infrastructure use. Feeding protected passages
+or demonstrations from it into a learning update counts. Evaluation and
+retrieval alone are excluded.
 
-A Covered Model is a model produced by such Training, including subsequent
-versions retaining the trained parameters or their updates. Deployment
-means supplying a Covered Model to another party, offering others access
-to its inference through an API, demo or hosted product, or using it in
-commercial production internally. Private experiments alone are excluded.
+Deployment means supplying a model or adapter to another party, offering
+hosted inference including a free demo, or internal commercial production.
+Private testing alone is excluded. When relying on this grant, count stages
+You perform or commission, including work by affiliates or contractors
+on Your behalf. Deployment arranged on Your behalf counts as Your own.
 
-If You rely on this grant for Training, section 5 applies when You deploy
-the resulting model or arrange for another party to deploy it for You.
-Supplying a checkpoint or adapter to another entity counts as deployment.
-Outsourcing a step does not remove Your obligations. A contractor does
-not become a party merely by being named in a commercial arrangement.
+For each deployed version, trace the steps that produced it. On each
+lineage, start at the first Training described above and include every
+subsequent parameter update retained in that version, including alignment,
+reinforcement learning and fine-tuning on private data. Include deliberate
+distillation from such a model into a deployed student. Each such training
+phase is an applicable stage. Exclude abandoned branches and stages run
+independently by upstream parties. Splitting a run, renaming it or hiring
+an intermediary does not change its scope.
 
 5. Reciprocity
 
-Within 30 calendar days of first Deployment of each Covered Model version,
-publish either A or B for each applicable training stage below. Keep the
-release publicly downloadable at no charge throughout Deployment and for
-at least 12 months after publication. Identify the model version, stages,
-chosen routes, applicable terms and download links in a public notice at
-the distribution or service page, or a public project page for internal use.
+Within 30 calendar days of first Deployment of each version, publish A or
+B for each applicable stage. Different stages may use different routes.
+Publish a free, public download with the version, lineage, route per stage,
+license terms and instructions linked from the service or distribution
+page, or a public project page for internal production. Maintain access
+throughout Deployment and for at least 12 months from publication, subject
+to section 6. One release may cover several stages only if each required
+artifact can be obtained or reconstructed from it.
 
-Stage                           A. Parameters       B. Data
-Initial or continued pretraining Full model          Entire training corpus
-Fine-tuning (LoRA, SFT, DPO)     Parameter changes   Fine-tuning dataset
-Distillation                     Student model       Distillation dataset
+Stage                       A. Parameters            B. Data
+Initial pretraining         Full checkpoint          Stage corpus
+Continued pretraining       Full checkpoint          Stage corpus
+Fine-tuning or RL           Full result or delta     Stage data and feedback
+Distillation                Student checkpoint       Inputs and targets
 
-For pretraining, the corpus includes prior pretraining underlying the
-resulting checkpoint. For fine-tuning and distillation, B covers the full
-input to that stage, including targets, preferences and synthetic records
-as applicable. A subsequent stage cannot cancel an earlier obligation.
-Classify stages by what they do. A single release may satisfy multiple
-rows if it supplies everything required for each.
+A. Supply unencrypted parameters and the architecture code, configuration,
+tokenizer where needed and instructions to run and further train the model.
+A delta includes all changed parameters or adapters and requires an exact
+base revision anyone can obtain, run and further train without a private
+agreement or paid API. Include loading steps. A final checkpoint alone
+cannot stand in for an unrecoverable intermediate checkpoint.
 
-A. Supply the relevant unencrypted parameters with architecture, tokenizer
-where used, configuration and instructions sufficient to run and further
-train the model. For fine-tuning, supply the adapter or complete parameter
-delta with the exact base revision and loading steps. A full tuned model
-also suffices. Under this draft a delta alone qualifies only if anyone can
-obtain, run and further train the required base without a separate private
-agreement or a paid API. See the open question on restricted bases.
+B. Supply all training inputs used for that stage, including synthetic
+examples, preferences, reward records and targets where used. Include
+provenance, processing code, filters and mixing instructions sufficient
+to reconstruct the inputs. No earlier independent supplier's corpus is
+due solely because You obtained its base. A manifest alone is insufficient.
 
-B. Supply the applicable data with provenance, processing scripts, filters
-and mixing instructions sufficient to reconstruct the training inputs.
-A list of sources alone does not suffice.
+Offer the parameters or data You supply under this exact AICL text for
+rights You control. Include these terms and identify third-party rights.
+Verify that recipients may use, modify, further train and redistribute the
+release commercially under these conditions. No user caps or competitor
+exclusions. Anyone relying on this grant to train on those data or update
+those parameters must follow sections 4 and 5 for their own stages.
+A host serving an unchanged model under this grant must preserve notices and link to the existing release
+or mirror it if unavailable while hosting. No new stage arises from hosting.
+This provision asserts no exclusive right where none exists.
 
-For either route, grant rights to use, copy, modify and redistribute the
-released material, including commercial use and further training, without
-user caps or competitor exclusions. Preserve attribution, applicable
-share-alike terms and section 3 for included portions of the Work. Identify
-third-party terms and verify that they permit the release.
+6. Reservation and lawful withdrawal
 
-6. Limits and reservation
+Where law permits, Licensor expressly reserves reproduction and extraction
+for text and data mining for Training outside this grant. Use appropriate
+notices, including machine-readable means where required. Exceptions that
+cannot be reserved remain available. This clause alone does not establish
+effective notice for every delivery channel.
 
-Never disclose personal, confidential or third-party material unlawfully.
-If one route is unavailable, use the other. If neither is available, do
-not deploy in reliance on this grant. Obtain separate permission first.
-To the extent permitted, Licensor reserves rights for text and data mining
-for Training outside this grant. Appropriate notice may require separate
-technical measures. Section 1 prevails.
+If neither route is lawful, obtain separate permission before Deployment.
+Where privacy, infringement or other legal obligations require removal,
+withdraw affected material promptly. The required removal itself does not
+breach the availability term. Publish a non-sensitive notice where lawful.
+Suspend affected Deployment unless a compliant alternative is available.
+Restore lawful access or switch routes within 30 days if legally possible.
+If neither is lawful, keep Deployment suspended and the unavailable
+material withdrawn until compliance is possible.
 
 7. Termination and cure
 
