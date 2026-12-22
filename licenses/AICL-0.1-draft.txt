@@ -1,0 +1,118 @@
+AI Copyleft License (AICL)
+v0.1 Public Draft
+
+Discussion text for review. The provisions below describe a proposed
+license. Publication of this draft alone places no work under AICL.
+The proposal has not been validated for production use.
+
+1. Scope and independent rights
+
+"Work" means material a rights holder ("Licensor") expressly identifies
+as offered under this exact version. "You" means the person or entity
+relying on this grant. A protected part of the Work is covered regardless
+of its proportion in a training corpus, subject to applicable law.
+
+This license leaves independent permissions, exceptions and limitations
+intact, including applicable fair use and text and data mining exceptions.
+It confers no control over unprotected facts, ideas or methods. Mere access
+does not establish acceptance of a separate contract.
+
+2. Permission
+
+Subject to sections 3 through 7, Licensor grants You a worldwide,
+nonexclusive, royalty-free copyright license for the copyright term to
+copy, modify, share, publicly display and perform the Work, including
+for commercial purposes and Training. No patent, trademark or third-party
+rights are granted. You may seek separate terms from Licensor.
+
+3. Redistribution and downstream licensing
+
+When sharing the Work, including protected portions in modified copies,
+preserve copyright and license notices, include this text, identify changes
+and keep those portions available under this same version. Do not impose
+terms that restrict recipients' exercise of these permissions over those
+portions. Recipients receive this offer directly from Licensor. Identify
+independent additions and their terms separately. Merely packaging an
+independent work alongside the Work does not bring it under AICL.
+
+4. Training and deployment
+
+Training means using protected material from the Work as training examples,
+targets or feedback to fit model parameters, directly or through synthetic
+examples or teacher outputs deliberately produced from that material for
+this purpose. Running software as infrastructure, inference, retrieval and
+evaluation alone do not qualify. Using evaluation traces later to fit
+parameters can qualify.
+
+A Covered Model is a model produced by such Training, including subsequent
+versions retaining the trained parameters or their updates. Deployment
+means supplying a Covered Model to another party, offering others access
+to its inference through an API, demo or hosted product, or using it in
+commercial production internally. Private experiments alone are excluded.
+
+If You rely on this grant for Training, section 5 applies when You deploy
+the resulting model or arrange for another party to deploy it for You.
+Supplying a checkpoint or adapter to another entity counts as deployment.
+Outsourcing a step does not remove Your obligations. A contractor does
+not become a party merely by being named in a commercial arrangement.
+
+5. Reciprocity
+
+Within 30 calendar days of first Deployment of each Covered Model version,
+publish either A or B for each applicable training stage below. Keep the
+release publicly downloadable at no charge throughout Deployment and for
+at least 12 months after publication. Identify the model version, stages,
+chosen routes, applicable terms and download links in a public notice at
+the distribution or service page, or a public project page for internal use.
+
+Stage                           A. Parameters       B. Data
+Initial or continued pretraining Full model          Entire training corpus
+Fine-tuning (LoRA, SFT, DPO)     Parameter changes   Fine-tuning dataset
+Distillation                     Student model       Distillation dataset
+
+For pretraining, the corpus includes prior pretraining underlying the
+resulting checkpoint. For fine-tuning and distillation, B covers the full
+input to that stage, including targets, preferences and synthetic records
+as applicable. A subsequent stage cannot cancel an earlier obligation.
+Classify stages by what they do. A single release may satisfy multiple
+rows if it supplies everything required for each.
+
+A. Supply the relevant unencrypted parameters with architecture, tokenizer
+where used, configuration and instructions sufficient to run and further
+train the model. For fine-tuning, supply the adapter or complete parameter
+delta with the exact base revision and loading steps. A full tuned model
+also suffices. Under this draft a delta alone qualifies only if anyone can
+obtain, run and further train the required base without a separate private
+agreement or a paid API. See the open question on restricted bases.
+
+B. Supply the applicable data with provenance, processing scripts, filters
+and mixing instructions sufficient to reconstruct the training inputs.
+A list of sources alone does not suffice.
+
+For either route, grant rights to use, copy, modify and redistribute the
+released material, including commercial use and further training, without
+user caps or competitor exclusions. Preserve attribution, applicable
+share-alike terms and section 3 for included portions of the Work. Identify
+third-party terms and verify that they permit the release.
+
+6. Limits and reservation
+
+Never disclose personal, confidential or third-party material unlawfully.
+If one route is unavailable, use the other. If neither is available, do
+not deploy in reliance on this grant. Obtain separate permission first.
+To the extent permitted, Licensor reserves rights for text and data mining
+for Training outside this grant. Appropriate notice may require separate
+technical measures. Section 1 prevails.
+
+7. Termination and cure
+
+A violation ends Your permissions under this grant. For a first violation,
+they are reinstated on full cure within 30 calendar days of written notice.
+A cure period does not extend the publication deadline. Termination does
+not cancel independent grants to compliant recipients.
+
+8. Disclaimer
+
+To the extent allowed by law, the Work is supplied as is, without warranty,
+and Licensor disclaims liability for damages arising from its use. If any
+provision is unenforceable, the remainder continues to the extent permitted.
