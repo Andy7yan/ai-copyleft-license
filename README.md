@@ -18,6 +18,8 @@ For each stage covered by the [draft (§§4–5)](licenses/AICL-0.1-draft.txt), 
 | Fine-tuning or reinforcement learning | Usable delta or full result | Stage inputs and feedback |
 | Distillation | Student checkpoint | Inputs and targets |
 
+**One full release can cover multiple stages.** If only the final model goes live after pretraining, SFT and RL, publishing its complete usable checkpoint under §5A covers all three when it retains their updates. No intermediate checkpoints are required. A separately deployed base keeps its own deadline.
+
 An independent lab's earlier corpus stays out of scope. Your own later updates count, even when you switch to private data. For example, you could share a pretrained checkpoint and the preference data for a later alignment stage. An adapter that requires a paid API fails the usability test.
 
 The draft also covers distributed software modifications and source availability. Simply running a training library does not trigger a model release.

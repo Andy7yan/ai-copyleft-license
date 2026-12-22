@@ -80,8 +80,8 @@ Publish a free, public download with the version, lineage, route per stage,
 license terms and instructions linked from the service or distribution
 page, or a public project page for internal production. Maintain access
 throughout Deployment and for at least 12 months from publication, subject
-to section 6. One release may cover several stages only if each required
-artifact can be obtained or reconstructed from it.
+to section 6. One release may cover multiple stages under A below.
+For stages using B, include the required inputs for each such stage.
 
 Stage                       A. Parameters            B. Data
 Initial pretraining         Full checkpoint          Stage corpus
@@ -93,8 +93,14 @@ A. Supply unencrypted parameters and the architecture code, configuration,
 tokenizer where needed and instructions to run and further train the model.
 A delta includes all changed parameters or adapters and requires an exact
 base revision anyone can obtain, run and further train without a private
-agreement or paid API. Include loading steps. A final checkpoint alone
-cannot stand in for an unrecoverable intermediate checkpoint.
+agreement or paid API. Include loading steps.
+
+A full final checkpoint meeting A satisfies route A for every earlier
+applicable stage whose parameter updates it retains. No intermediate
+checkpoint need be recoverable. Identify those stages in the lineage.
+A delta alone does not qualify for this multi-stage rule. Learning from
+teacher outputs alone does not retain the teacher's parameter updates.
+Each separately deployed version keeps its own obligations and deadline.
 
 B. Supply all training inputs used for that stage, including synthetic
 examples, preferences, reward records and targets where used. Include

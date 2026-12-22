@@ -3,7 +3,7 @@
 Read the [draft](../licenses/AICL-0.1-draft.txt) alongside the [test cases](scenarios.md).
 
 1. **Downstream rights (§§1, 5).** If a jurisdiction recognizes no exclusive rights in weights, what independent basis, if any, would support the condition? Would an expressly accepted agreement be practical?
-2. **Stage boundaries (§4).** When one continuous run alternates imitation, language modeling and RL, which checkpoints should be required? What evidence can an outsider verify?
+2. **Retained updates (§§4–5).** What evidence should establish which stages survive parameter merging, pruning or partial reinitialization when only the final checkpoint is available?
 3. **Shared control (§4).** How should the rule treat an affiliate that trains for several customers before any deployment contract exists?
 4. **Restricted bases (§5).** What happens when a previously downloadable base disappears, or a recipient faces a geographic restriction?
 5. **Retention (§§5–6).** Can a small lab sustain twelve months of hosting for a one-day demo? Should a neutral archive satisfy the obligation?
